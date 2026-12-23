@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+settings.local.json
+outputs/
+data/
+models/
+*.pkl
+*.xlsx
+*.csv
+*.zip
+.idea/
+.vscode/

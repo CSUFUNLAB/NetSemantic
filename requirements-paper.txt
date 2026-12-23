@@ -1,0 +1,4 @@
+-r requirements.txt
+sentence-transformers>=3,<6
+gensim>=4.3,<5
+z3-solver>=4.12,<5
