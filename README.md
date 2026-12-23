@@ -88,17 +88,6 @@ data/
     └── {normal,impact,short_circuit,scale,drift,noise}/*.csv
 ```
 
-### 各任务数据说明
-
-| 任务 | 类别与统计单位 | 数据格式与处理说明 |
-| --- | --- | --- |
-| `ns3` | 3 种规模（`9to12` / `13to16` / `17to20`）、7 类状态（`normal`, `appdown`, `congest`, `malicious`, `nodedown`, `obstacle`, `out`）；同规模、同类别、同实验编号 `<sid>` 下所有观测节点合为 1 个样本 | 默认 `--layout raw` 接受无表头 48 列（截取第 6–41 列共 36 列）或 36 列非负数值 CSV，每 `rows_per_second`（默认 5）行求和聚合为 1 秒（3 邻位 × 本端/对端 × 6 KPI：发送字节、发送包、接收字节、接收包、延迟、接收间隔），末尾不足 1 秒的余行不计入持续时长。另支持 `seconds`（无表头 36 列秒级）、`legacy`（含首行表头 36 列原频率）和 `legacy-seconds`（含首行表头 36 列秒级）。 |
-| `history` | 与 `ns3` 同 7 类；每条存档预测为 1 个样本 | 仅支持 `--engine local`。按文件名识别真实类别，使用 `pickletools` 直接提取特定协议 3 双整型 DataFrame 的预测缓冲区，不执行 `pickle.load`。 |
-| `pcie` | 3 类（`normal`, `fault_1`, `fault_2`）；每个 `.xlsx` 工作簿为 1 个样本 | 读取 `baddllperrors`、`badtlperrors`、`portreceivererrors`、`recoverydiagnosticserrors` 四列。离线规则检测 `recoverydiagnosticserrors` 连续 `65535`（≥2 次判 `fault_2`）及非饱和状态下的断崖降幅（≥100 判 `fault_1`）。 |
-| `nb15` | 10 类 NetFlow 流量（`Benign` 及 9 类攻击）；每条测试流为 1 个样本 | 仅保留 10 个数值流特征（自动排除 IP、`Label`、`Attack`），按类别固定种子分层水库抽样。离线模式使用 `log1p` + 对角 GaussianNB 基线；LLM 模式仅发送测试特征。 |
-| `fusd` | 6 类（`normal`, `impact`, `short_circuit`, `scale`, `drift`, `noise`）；每份 CSV 为 1 个样本 | 仅支持 `--engine llm`。需为含列名的已分段数值遥测 CSV，且不能包含 `label`、`fault`、`class`、`target`、`id` 等列。 |
-| `demo` | 7 类合成网络信号 | 内置构造样本，用于环境验证与 CI 测试。 |
-
 ## 命令行参数与常用命令
 
 ### 参数列表
